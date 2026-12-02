@@ -5,6 +5,8 @@ Agente de IA que orienta estudantes na pesquisa acadêmica e na estruturação d
 
 **Stack:** FastAPI · LangGraph · Gemini (via LangChain) · Streamlit
 
+Projeto desenvolvido durante o treinamento da **UFRJ Analytica**.
+
 🌐 **Demo online:** https://thesisflow.streamlit.app/
 
 > O backend roda no plano gratuito do Render e dorme após 15 minutos sem uso: a primeira resposta pode levar cerca de 1 minuto.
