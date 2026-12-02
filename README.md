@@ -5,6 +5,10 @@ Agente de IA que orienta estudantes na pesquisa acadêmica e na estruturação d
 
 **Stack:** FastAPI · LangGraph · Gemini (via LangChain) · Streamlit
 
+🌐 **Demo online:** https://thesisflow.streamlit.app/
+
+> O backend roda no plano gratuito do Render e dorme após 15 minutos sem uso: a primeira resposta pode levar cerca de 1 minuto.
+
 ## Como funciona
 
 Fluxo em LangGraph com dois nós: `obter_diretrizes` (ferramenta que identifica a área
@@ -32,3 +36,12 @@ streamlit run app.py
 
 - `GET  /agent/caroline-nomura/health` — status do agente
 - `POST /agent/caroline-nomura/chat` — `{"message": "...", "history": [{"role": "user", "content": "..."}]}`
+
+## Deploy
+
+- **Backend (Render):** crie um Web Service apontando para este repo (ou use o `render.yaml`
+  como Blueprint), com root `backend`, build `pip install -r requirements.txt`,
+  start `uvicorn app.main:app --host 0.0.0.0 --port $PORT` e a variável `GEMINI_API_KEY`.
+- **Frontend (Streamlit Community Cloud):** crie o app com o arquivo principal
+  `frontend/app.py` e, em *Advanced settings → Secrets*, coloque:
+  `BACKEND_URL = "https://SEU-BACKEND.onrender.com"`
