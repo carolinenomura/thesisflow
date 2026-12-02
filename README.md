@@ -1,12 +1,34 @@
-# React + Vite
+# ThesisFlow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Agente de IA que orienta estudantes na pesquisa acadêmica e na estruturação de TCCs
+(títulos, seções e fontes em acesso aberto, como o Oasisbr).
 
-Currently, two official plugins are available:
+**Stack:** FastAPI · LangGraph · Gemini (via LangChain) · Streamlit
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Como funciona
 
-## Expanding the ESLint configuration
+Fluxo em LangGraph com dois nós: `obter_diretrizes` (ferramenta que identifica a área
+e devolve padrão de título, seções e fontes) → `gerar_resposta` (Gemini responde com
+essas diretrizes no contexto). Sem chave de API, roda em modo local de demonstração.
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Rodando
+
+```bash
+# Backend
+cd backend
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env        # coloque sua GEMINI_API_KEY
+uvicorn app.main:app --reload
+# docs em http://localhost:8000/docs
+
+# Frontend (outro terminal)
+cd frontend
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+## Endpoints
+
+- `GET  /agent/caroline-nomura/health` — status do agente
+- `POST /agent/caroline-nomura/chat` — `{"message": "...", "history": [{"role": "user", "content": "..."}]}`
